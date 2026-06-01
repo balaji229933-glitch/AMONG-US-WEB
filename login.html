@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Among Us Friends Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#6d28d9,#2563eb);
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+    background:white;
+    color:#111827;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    margin-bottom:25px;
+    color:#6b7280;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#3b82f6;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.links{
+    text-align:center;
+    margin-top:15px;
+}
+
+.links a{
+    color:#2563eb;
+    text-decoration:none;
+}
+
+.message{
+    text-align:center;
+    margin-top:15px;
+    font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚀 Login</h1>
+    <p>Welcome back Crewmate!</p>
+
+    <div class="input-group">
+        <input type="email" id="email" placeholder="Email">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="password" placeholder="Password">
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="links">
+        <br>
+        Don't have an account?
+        <a href="signup.html">Sign Up</a>
+        <br><br>
+        <a href="index.html">⬅ Back Home</a>
+    </div>
+
+</div>
+
+<script>
+function login(){
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let savedEmail = localStorage.getItem("email");
+    let savedPassword = localStorage.getItem("password");
+
+    if(email === savedEmail && password === savedPassword){
+
+        document.getElementById("message").innerHTML =
+        "✅ Login Successful";
+
+        setTimeout(()=>{
+            window.location.href="dashboard.html";
+        },1000);
+
+    }else{
+
+        document.getElementById("message").innerHTML =
+        "❌ Invalid Email or Password";
+
+    }
+}
+</script>
+
+</body>
+</html>
